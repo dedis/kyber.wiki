@@ -31,8 +31,7 @@ that worked before still works the same way once it compiles again.
     - `config/KeyPair` to `util/key/Pair`
     - `proof/DLEQProof` -> `proof/dleq/Proof`
 
-+ Many utility functions have been moved to `util/`. For example, the `subtle`
-  package in now in `util/subtle/`.
++ Many utility functions have been moved to `util/`, and some have been removed entirely.
 
 ## Change Log
 
@@ -77,8 +76,8 @@ Here is a detailed list of things that changed:
     - Changed order of arguments for `Point.Mul()`. It now follows the
       mathematical additive notation with the scalar in front:
         -> `Mul(kyber.Scalar, kyber.Point) kyber.Point`. 
-    - Added `SetVarTime` to `Scalar` and `Point` that may use a variable time
-      implementation if available.
+    - Added `AllowVerTime` method to `Scalar` and `Point` that may use a variable time
+      implementation if available. Added kyber.AllowsVarTime interface to let you detect when variable time implementations are available at runtime.
     - commented out the dh_test.go which is not up-to-date anymore
     - taken onet/crypto/key{_test}.go to kyber/util/encoding
         + Removed abstract.Suite, only taking kyber.Group now
